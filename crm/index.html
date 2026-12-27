@@ -78,9 +78,11 @@ th:first-child,td:first-child{white-space:nowrap}.two2{display:grid;gap:8px;grid
 @media(max-width:959px){#app.dsk{max-width:none}.board{grid-auto-columns:82%}.ev{grid-template-columns:82px 92px minmax(0,1fr);gap:8px}.stg span{font-size:12px;padding:8px 2px}.kp>b{font-size:21px}.tcols{grid-template-columns:minmax(0,1fr)}}
 
 button.lnk{border:0;background:none;min-height:0;padding:0;font-size:14px;color:var(--navy)}button.kp{align-items:stretch;text-align:start;justify-content:flex-start}
+
+#side a.sb{color:#fff;font-weight:700;padding:0 4px 10px;min-height:0;font-size:14px}#side a.sb b{font-weight:700}
 </style></head>
 <body><nav id="side" aria-label="القايمة"></nav><header id="top"></header><main id="app"></main><nav id="bot" aria-label="القايمة السريعة"></nav><div id="foot"></div><div id="toast"></div>
-<script>const SB_URL='https://evbibfyjfovclqivcgaa.supabase.co',SB_KEY='sb_publishable_DcaVycrqEJKdJPuZNzLYBw_bSzs7Q28',HR_URL='https://ywaxkrmxhldaqbwsaqcm.supabase.co',HR_KEY='sb_publishable_EqS2BDry3QxQ0aZ9KQh31Q_b7MbMYy4',HR_APP='../',VER='20261228002547';
+<script>const SB_URL='https://evbibfyjfovclqivcgaa.supabase.co',SB_KEY='sb_publishable_DcaVycrqEJKdJPuZNzLYBw_bSzs7Q28',HR_URL='https://ywaxkrmxhldaqbwsaqcm.supabase.co',HR_KEY='sb_publishable_EqS2BDry3QxQ0aZ9KQh31Q_b7MbMYy4',HR_APP='../',VER='20261228002822';
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),D8=s=>new Date(s+'T12:00:00'),add=(s,n)=>{const d=D8(s);d.setDate(d.getDate()+n);return iso(d)};
 const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo'}).format(new Date());
@@ -384,11 +386,11 @@ function foot(){const v=R[0];let h='';if(v==='rec'&&S.form){const m=missing(S.fo
 let lastH='';
 function render(){if(!B)return;const raw=decodeURIComponent(location.hash.slice(1))||home();R=raw.split('/');let v=R[0];const ok=MENU[role()].includes(v)||ALW[v]&&(ALW[v]===1||ALW[v].includes(role()));if(!VW[v]||!ok){R=[home()];v=R[0]}
   const top=MENU[role()].includes(v)&&!R[1]||v==='more',t=VW[v][0],nm=typeof t==='function'?t(...R.slice(1)):t,off=role()!=='rep',big=off&&innerWidth>=960;document.body.className=off?'off':'';
-  $('top').innerHTML=big?`<div class="trow">${deskTop()}</div>`:`<div class="trow">${top?`<img class="logo" src="logo.png" alt="Basma Stars">`:btn('back',ic('back'),'back','aria-label="رجوع"')}<div><b>${esc(nm)}</b><small>${dd(today())}${role()==='rep'&&B.me.regions.length?' · منطقة '+B.me.regions.join(' و'):off?' · '+esc(B.me.label):''}</small></div><button type="button" id="net" data-a="box"></button></div>`;
+  $('top').innerHTML=big?`<div class="trow">${deskTop()}</div>`:`<div class="trow">${top?`<a href="#${home()}" data-home aria-label="الرئيسية"><img class="logo" src="logo.png" alt="Basma Stars"></a>`:btn('back',ic('back'),'back','aria-label="رجوع"')}<div><b>${esc(nm)}</b><small>${dd(today())}${role()==='rep'&&B.me.regions.length?' · منطقة '+B.me.regions.join(' و'):off?' · '+esc(B.me.label):''}</small></div><button type="button" id="net" data-a="box"></button></div>`;
   let h=VW[v][1](...R.slice(1));if(off&&!h.startsWith('<div class="hd">')&&v!=='as'&&v!=='hr')h=HD(esc(nm),dd(today()),top?'':btn('back','رجوع','bx'))+h;
   $('app').className=(off?'dsk ':'')+(['rec','lead','order','more','data','week'].includes(v)?'nar':'');$('app').innerHTML=h;
   $('bot').innerHTML=BOT[role()].map(k=>k==='+'?`<button type="button" data-a="plus" aria-label="ضيف"><span class="plus btn">${ic('plus',26)}</span></button>`:`<a href="#${k}" class="${v===k?'on':''}">${ic(NAV[k][1])}${k==='terr'?'المناطق':NAV[k][0]}${cnt(k)?`<span class="bdg">${cnt(k)}</span>`:''}</a>`).join('');
-  const on=ACT[v]||v;$('side').innerHTML=off?`<div class="sb"><img src="logo.png" alt="Basma Stars"><b>${role()==='admin'?'الإدارة':role()==='sup'?'المشرف':role()==='cs'?'خدمة العملاء':'الكول سنتر'}</b></div>`+MENU[role()].map(k=>k[0]==='|'?`<b class="grp">${k.slice(1)}</b>`:`<a href="#${k}" class="${on===k?'on':''}">${ic(NAV[k][1],18)}<span>${nn(k)}</span>${LOCK[k]?ic('lock',13):''}${cnt(k)?`<span class="bdg">${cnt(k)}</span>`:''}</a>`).join('')+'<a href="#more" class="'+(v==='more'?'on':'')+'">'+ic('menu',18)+'<span>حسابي</span></a>':'';
+  const on=ACT[v]||v;$('side').innerHTML=off?`<a class="sb" href="#${home()}" data-home aria-label="الرئيسية"><img src="logo.png" alt="Basma Stars"><b>${role()==='admin'?'الإدارة':role()==='sup'?'المشرف':role()==='cs'?'خدمة العملاء':'الكول سنتر'}</b></a>`+MENU[role()].map(k=>k[0]==='|'?`<b class="grp">${k.slice(1)}</b>`:`<a href="#${k}" class="${on===k?'on':''}">${ic(NAV[k][1],18)}<span>${nn(k)}</span>${LOCK[k]?ic('lock',13):''}${cnt(k)?`<span class="bdg">${cnt(k)}</span>`:''}</a>`).join('')+'<a href="#more" class="'+(v==='more'?'on':'')+'">'+ic('menu',18)+'<span>حسابي</span></a>':'';
   foot();net();if(raw!==lastH){lastH=raw;scrollTo(0,0)}if(v==='data')keysV();if(v==='hr')hrIn()}
 const ACT={a:'cust',rep:'terr',ord:'orders',order:'orders',plan:'routes',target:'tgt',report:'reports'};
 /* التحديث في الخلفية مايقطعش اللي بيكتب */
@@ -579,6 +581,8 @@ const A={
   async inst(){S.inst?.prompt();S.inst=null;render()}
 };
 Object.assign(A,A2);
+/* اللوجو يرجّع للرئيسية، و«العملاء» من القايمة تفتح من الأول */
+document.addEventListener('click',e=>{const h=e.target.closest('[data-home]'),c=e.target.closest('#side a[href="#cust"],#bot a[href="#cust"]');if(!h&&!c)return;S.g=S.c=S.st=S.rg=S.ty=S.src=S.q=S.cv=S.du='';S.lim=40;if(h){e.preventDefault();location.hash=home()}render();scrollTo(0,0)});
 document.addEventListener('click',e=>{if(e.target.closest('[data-close]'))setTimeout(()=>document.querySelector('dialog[open]')?.close(''),0);const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=A[b.dataset.a];if(!f)return;const r=f(b.dataset,b);if(r?.finally&&b.tagName==='BUTTON'&&!b.dataset.v?.length){b.disabled=true;r.finally(()=>b.disabled=false)}});
 let qt;document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
   if(t.id==='q'||t.id==='pq'){clearTimeout(qt);qt=setTimeout(()=>{if(t.id==='q')S.q=t.value;else S.plan.q=t.value;S.lim=40;const p=t.selectionStart;render();const n=$(t.id);n.focus();n.setSelectionRange(p,p)},180)}

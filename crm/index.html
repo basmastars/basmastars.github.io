@@ -176,7 +176,7 @@ html,body{overflow-x:clip}
 .lvb p{font-size:14.5px;margin:2px 0}
 </style></head>
 <body><nav id="side" aria-label="القايمة"></nav><header id="top"></header><main id="app"></main><nav id="bot" aria-label="القايمة السريعة"></nav><div id="foot"></div><div id="toast"></div>
-<script>const SB_URL='https://evbibfyjfovclqivcgaa.supabase.co',SB_KEY='sb_publishable_DcaVycrqEJKdJPuZNzLYBw_bSzs7Q28',HR_URL='https://ywaxkrmxhldaqbwsaqcm.supabase.co',HR_KEY='sb_publishable_EqS2BDry3QxQ0aZ9KQh31Q_b7MbMYy4',HR_APP='../',VER='20261229193129';
+<script>const SB_URL='https://evbibfyjfovclqivcgaa.supabase.co',SB_KEY='sb_publishable_DcaVycrqEJKdJPuZNzLYBw_bSzs7Q28',HR_URL='https://ywaxkrmxhldaqbwsaqcm.supabase.co',HR_KEY='sb_publishable_EqS2BDry3QxQ0aZ9KQh31Q_b7MbMYy4',HR_APP='../',VER='20261229193542';
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),D8=s=>new Date(s+'T12:00:00'),add=(s,n)=>{const d=D8(s);d.setDate(d.getDate()+n);return iso(d)};
 const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo'}).format(new Date());
@@ -1003,7 +1003,7 @@ function tlEv(a){const id=a.id,F=FH[id]||{},by=(L,X)=>Object.values({...Object.f
   if(!cc)for(const x of by(Object.values(DB.dplan||{}).filter(x=>x.acc===id),F.plan))o.push({d:x.d,at:x.at,f:'pay',g:'ناوي',c:'',w:U(x.uid).label,t:DW[x.w]+(x.dt?' '+dm(x.dt):'')+(+x.q?' · يطلب '+nf(x.q):'')+(x.t?' · '+x.t:'')});
   for(const x of i.h||[])o.push({d:x.d,at:x.d,f:'visit',g:x.ok?'زيارة':'زيارة ماتمتش',c:x.ok?'g':'',w:'',t:[x.t,x.cc&&'الكول سنتر: '+x.cc].filter(Boolean).join(' · ')});
   if(i.cl?.[0]&&i.cl[1])o.push({d:i.cl[0],at:i.cl[0],f:'call',g:'كول سنتر',c:'u',w:'',t:i.cl[1]});
-  for(const[d,k,t]of HS[id]||[]){const h=HK[k]||HK.n;o.push({d,at:d,f:h[1],g:h[0],c:h[2],w:'',t})}
+  for(const[d,k,t]of[...(HS[id]||[]),...(F.old||[])]){const h=HK[k]||HK.n;o.push({d,at:d,f:h[1],g:h[0],c:h[2],w:'',t})}
   if(!cc)for(const[d,k,v]of bal(a)?.j?.mv||[]){const n=MVN[k]||MVN.a;o.push({d,at:d,f:['i','r'].includes(k)?'ord':'pay',g:n[0],c:n[1],w:'',t:nf(Math.abs(v))+' جنيه'+(k==='a'?v<0?' نزلت من الرصيد':' زادت على الرصيد':v<0&&k!=='o'?' (تصحيح)':''),m:1})}
   (a.src||[]).forEach((x,n)=>o.push({d:x.d,at:x.d||'',f:'chg',g:n?'رجع من':'أول مرة',c:'u',w:'',t:x.t+((x.b||[]).length?' · على '+x.b.map(b=>BN[b]).join('، '):'')+(x.z?' · قال هياخد '+x.z:'')}));
   for(const u of F.aud||[]){const j=u.j||{};if(u.act==='esc'){if(j.w)o.push({d:u.at.slice(0,10),at:u.at,f:'pay',g:'قرار المشرف',c:'n',w:U(u.uid).label,t:EW[j.w]+(+j.a?' · '+nf(j.a)+' في الأسبوع':'')+(j.dt?' · '+dm(j.dt):'')+(j.t?' · '+j.t:'')});continue}

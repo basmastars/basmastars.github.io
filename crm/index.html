@@ -222,7 +222,7 @@ dialog.asd{width:min(460px,100vw);max-width:none;height:min(82dvh,720px);max-hei
 .askf.ear{flex-wrap:wrap}.askf.ear>:not(#ase){display:none}#ase{flex:1;min-width:0;display:grid;gap:8px}#ast{margin:0;font-size:17px;line-height:1.6;color:var(--navy);max-height:5.2em;overflow-y:auto}.ase1{display:flex;align-items:center;gap:8px}.ase1 .wv{flex:1;min-width:0;min-height:50px;padding:5px 12px}.ase1 .wvb{height:32px;flex:1;justify-content:center;gap:4px}.ase1 .wv b{flex:none;font-size:14px;max-width:42%}
 </style></head>
 <body><nav id="side" aria-label="القايمة"></nav><header id="top"></header><main id="app"></main><nav id="bot" aria-label="القايمة السريعة"></nav><div id="foot"></div><div id="toast"></div>
-<script>const SB_URL='https://evbibfyjfovclqivcgaa.supabase.co',SB_KEY='sb_publishable_DcaVycrqEJKdJPuZNzLYBw_bSzs7Q28',HR_URL='https://ywaxkrmxhldaqbwsaqcm.supabase.co',HR_KEY='sb_publishable_EqS2BDry3QxQ0aZ9KQh31Q_b7MbMYy4',HR_APP='../',VER='20261231213244';
+<script>const SB_URL='https://evbibfyjfovclqivcgaa.supabase.co',SB_KEY='sb_publishable_DcaVycrqEJKdJPuZNzLYBw_bSzs7Q28',HR_URL='https://ywaxkrmxhldaqbwsaqcm.supabase.co',HR_KEY='sb_publishable_EqS2BDry3QxQ0aZ9KQh31Q_b7MbMYy4',HR_APP='../',VER='20261231230833';
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),D8=s=>new Date(s+'T12:00:00'),add=(s,n)=>{const d=D8(s);d.setDate(d.getDate()+n);return iso(d)};
 /* الأدوات التقيلة بتتعمل مرة واحدة: كانت بتتبني آلاف المرات في كل فتحة وبتهنّج الموبايل */
@@ -2107,4 +2107,5 @@ let tick;async function boot(){TOK=ls.get('tok','');const pu=new URLSearchParams
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&B){flush();sync()}});addEventListener('online',()=>{flush();sync()});addEventListener('offline',()=>{live=0;net()});
 if('serviceWorker'in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('message',e=>{if(e.data?.ver>VER){S.upd=1;if(performance.now()<2e4&&!FORM.includes(R[0])&&!document.querySelector('dialog[open]')&&!rec)location.reload()}})}addEventListener('hashchange',()=>{if(S.upd&&!S.form&&!S.lead&&!FORM.includes(location.hash.slice(1).split('/')[0]))location.reload()});navigator.storage?.persist?.();
 boot();
-</script></body></html>
+</script>
+<script src="../crm-msgs.js" defer></script></body></html>
